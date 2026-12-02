@@ -1,0 +1,515 @@
+
+/* =====================================================
+   LOGIN ADMIN
+   PERPUSTAKAAN SMPN 1 TRANGKIL
+   Tema: Cream, Gold, dan Dark Brown
+   ===================================================== */
+
+:root {
+    --login-bg: #f5f1e9;
+    --login-card: #fffdf9;
+
+    --login-ink: #29231e;
+    --login-muted: #81766a;
+
+    --login-accent: #c49a58;
+    --login-accent-hover: #b48745;
+
+    --login-border: #e8dfd2;
+
+    --login-danger-bg: #fff0ed;
+    --login-danger-border: #e7a69b;
+    --login-danger-text: #963f34;
+
+    --login-shadow: 0 12px 35px rgba(57, 43, 27, 0.07);
+}
+
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body.login-page {
+    display: flex;
+    min-height: 100vh;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 30px 18px;
+
+    background: var(--login-bg);
+    color: var(--login-ink);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.login-page button,
+.login-page input {
+    font-family: inherit;
+}
+
+
+/* =====================================================
+   CONTAINER
+   ===================================================== */
+
+.login-container {
+    display: flex;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+/* =====================================================
+   KARTU LOGIN
+   ===================================================== */
+
+.login-card {
+    width: 100%;
+    max-width: 425px;
+
+    padding: 35px 36px 28px;
+
+    border: 1px solid var(--login-border);
+    border-radius: 17px;
+
+    background: var(--login-card);
+
+    box-shadow: var(--login-shadow);
+}
+
+
+/* =====================================================
+   IDENTITAS PERPUSTAKAAN
+   ===================================================== */
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+.login-logo {
+    display: block;
+
+    width: 88px;
+    height: 88px;
+
+    margin-bottom: 12px;
+
+    object-fit: contain;
+}
+
+.login-brand h2 {
+    margin: 0;
+
+    color: var(--login-ink);
+
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.login-brand p {
+    margin: 3px 0 0;
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   JUDUL LOGIN
+   ===================================================== */
+
+.login-heading {
+    margin: 27px 0 25px;
+
+    text-align: center;
+}
+
+.login-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 7px;
+
+    color: #967344;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+}
+
+.login-heading h1 {
+    margin: 0;
+
+    color: var(--login-ink);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+.login-heading p {
+    margin: 8px 0 0;
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   FORM
+   ===================================================== */
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #43382d;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   INPUT
+   ===================================================== */
+
+.form-control {
+    display: block;
+
+    width: 100%;
+    height: 47px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #ded4c6;
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: var(--login-ink);
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: #a69a8c;
+}
+
+.form-control:hover {
+    border-color: #cbb89c;
+}
+
+.form-control:focus {
+    border-color: var(--login-accent);
+
+    box-shadow: 0 0 0 3px rgba(196, 154, 88, 0.14);
+}
+
+
+/* =====================================================
+   PASSWORD
+   ===================================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-control {
+    padding-right: 85px;
+}
+
+.toggle-password {
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    padding: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #947344;
+
+    cursor: pointer;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.toggle-password:hover {
+    color: #6e512d;
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--login-accent);
+    outline-offset: 2px;
+
+    border-radius: 3px;
+}
+
+
+/* =====================================================
+   TOMBOL LOGIN
+   ===================================================== */
+
+.login-button {
+    display: flex;
+
+    width: 100%;
+    min-height: 47px;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 8px;
+    padding: 11px 15px;
+
+    border: 1px solid var(--login-accent);
+    border-radius: 8px;
+
+    background: var(--login-accent);
+    color: #29231e;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-button:hover {
+    border-color: var(--login-accent-hover);
+
+    background: var(--login-accent-hover);
+
+    box-shadow: 0 4px 12px rgba(180, 135, 69, 0.16);
+}
+
+.login-button:active {
+    transform: translateY(1px);
+}
+
+.login-button:focus-visible {
+    outline: 2px solid rgba(196, 154, 88, 0.5);
+    outline-offset: 3px;
+}
+
+.button-arrow {
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* =====================================================
+   NOTIFIKASI ERROR
+   ===================================================== */
+
+.login-alert {
+    display: flex;
+
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 19px;
+    padding: 11px 12px;
+
+    border: 1px solid var(--login-danger-border);
+    border-radius: 8px;
+
+    background: var(--login-danger-bg);
+    color: var(--login-danger-text);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.alert-icon {
+    display: flex;
+
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f2d0ca;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   KETERANGAN
+   ===================================================== */
+
+.login-note {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 23px;
+    padding-top: 16px;
+
+    border-top: 1px solid #eee7dc;
+
+    color: var(--login-muted);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+.note-dot {
+    width: 6px;
+    height: 6px;
+
+    flex: 0 0 6px;
+
+    border-radius: 50%;
+
+    background: var(--login-accent);
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.login-footer {
+    color: #9b8e7f;
+
+    font-size: 11px;
+    text-align: center;
+}
+
+.login-footer span {
+    margin: 0 4px;
+}
+
+
+/* =====================================================
+   TABLET
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    body.login-page {
+        padding: 22px 15px;
+    }
+
+    .login-card {
+        max-width: 410px;
+
+        padding: 30px 26px 24px;
+    }
+
+    .login-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+}
+
+
+/* =====================================================
+   PONSEL
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+    body.login-page {
+        padding: 15px 11px;
+    }
+
+    .login-card {
+        padding: 25px 19px 21px;
+
+        border-radius: 13px;
+    }
+
+    .login-logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .login-heading h1 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* =====================================================
+   AKSESIBILITAS
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}

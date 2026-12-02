@@ -1,0 +1,208 @@
+/* =========================================
+   ADMIN LAYOUT UTAMA
+   PERPUSTAKAAN SMPN 1 TRANGKIL
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body.admin-body {
+    min-height: 100vh;
+    margin: 0;
+
+    background: #f7f4ef;
+    color: #29231e;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* Layout utama */
+.admin-shell {
+    min-height: 100vh;
+}
+
+/* Area utama */
+.admin-main {
+    min-width: 0;
+    min-height: 100vh;
+
+    margin-left: 216px;
+}
+
+/* Area konten */
+.admin-content {
+    width: min(100% - 48px, 1480px);
+
+    min-width: 0;
+
+    margin: 0 auto;
+
+    padding: 28px 0 40px;
+}
+
+/* Overlay mobile */
+.sidebar-overlay {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-content {
+        width: calc(100% - 28px);
+        padding-top: 20px;
+    }
+
+    .sidebar-overlay.is-visible {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        background: rgba(20, 17, 15, 0.48);
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+}
+
+/* Mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+    }
+
+}
+
+/* =========================================
+   PERBAIKAN STRUKTUR LAYOUT ADMIN
+   ========================================= */
+
+:root {
+    --admin-sidebar-width: 216px;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body.admin-body {
+    overflow-x: hidden;
+    background: #f7f4ef;
+    color: #29231e;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Kerangka utama */
+.admin-shell {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--admin-sidebar-width);
+}
+
+/* Konten utama */
+.admin-shell > .admin-main.admin-main-wrap {
+    display: block;
+    width: calc(100% - var(--admin-sidebar-width));
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--admin-sidebar-width);
+    overflow-x: hidden;
+}
+
+/* Area konten */
+.admin-shell > .admin-main.admin-main-wrap > main.admin-content {
+    display: block;
+    width: min(1480px, calc(100% - 48px));
+    max-width: 1480px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 28px 0 40px;
+}
+
+/* Mencegah elemen konten melebar */
+.admin-content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Heading halaman */
+.admin-topbar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.topbar-left {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+}
+
+.topbar-heading {
+    min-width: 0;
+}
+
+.topbar-heading h1 {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.35;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .admin-shell > .admin-main.admin-main-wrap {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .admin-shell > .admin-main.admin-main-wrap > main.admin-content {
+        width: calc(100% - 28px);
+        padding: 20px 0 30px;
+    }
+
+}

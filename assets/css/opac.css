@@ -1,0 +1,1391 @@
+/* ========================================================================== */
+/* Variabel tema OPAC                                                         */
+/* ========================================================================== */
+:root {
+    --navy: #211d1a;
+    --blue: #80583f;
+    --blue-light: #f3e8d4;
+    --gold: #c49a58;
+    --ink: #292521;
+    --muted: #827b73;
+    --line: #ebe5dc;
+    --bg: #f7f4ef;
+    --white: #fff;
+    --green: #37866b;
+    --green-bg: #e8f3ed;
+    --amber: #946a2c;
+    --amber-bg: #f6ead7;
+}
+
+/* ========================================================================== */
+/* Reset dan pengaturan dasar                                                 */
+/* ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* ========================================================================== */
+/* Header dan identitas perpustakaan                                          */
+/* ========================================================================== */
+.site-header {
+    width: 100%;
+    height: 72px;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    max-width: 1180px;
+    height: 72px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 8px 22px;
+}
+
+.site-header .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    height: 100%;
+    text-decoration: none;
+}
+
+.site-header .brand-logo-wrap {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    max-width: 48px;
+    max-height: 48px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.site-header .brand-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 48px;
+    max-height: 48px;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+}
+
+.site-header .brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.site-header .brand-name {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.site-header .brand-sub {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+.site-header .header-label {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+}
+
+/* ========================================================================== */
+/* Banner utama katalog                                                       */
+/* ========================================================================== */
+.hero {
+    color: #fff;
+    background: linear-gradient(125deg, #39291f, #80583f);
+}
+
+.hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 22px 62px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(196, 154, 88, 0.55);
+    border-radius: 30px;
+    color: #e8d5b5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+}
+
+.hero p {
+    max-width: 630px;
+    margin: 13px 0 0;
+    color: #d8cfc4;
+    font-size: 14px;
+}
+
+/* ========================================================================== */
+/* Form pencarian dan filter                                                  */
+/* ========================================================================== */
+.search-wrap {
+    position: relative;
+    max-width: 1180px;
+    margin: -28px auto 0;
+    padding: 0 22px;
+}
+
+.search-panel {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(33, 29, 26, 0.08);
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(160px, 1fr) minmax(150px, 0.8fr) auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #475363;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d9e0e7;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #e8d5b5;
+    outline-offset: 1px;
+    border-color: var(--gold);
+}
+
+/* ========================================================================== */
+/* Tombol pencarian                                                           */
+/* ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 43px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--gold);
+    color: #241f19;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background: #b58a49;
+}
+
+.btn-reset {
+    background: #f1ede7;
+    color: #51483e;
+}
+
+.btn-reset:hover {
+    background: #e8e1d7;
+}
+
+.btn:focus-visible,
+.book-link a:focus-visible,
+.pagination a:focus-visible,
+.brand:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ========================================================================== */
+/* Konten utama dan ringkasan koleksi                                         */
+/* ========================================================================== */
+.page-content {
+    max-width: 1180px;
+    margin: 27px auto 0;
+    padding: 0 22px 44px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.stat-icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--blue-light);
+    color: #80583f;
+    font-size: 20px;
+}
+
+.stat-number {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ========================================================================== */
+/* Judul bagian katalog                                                       */
+/* ========================================================================== */
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-head h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 21px;
+    letter-spacing: -0.3px;
+}
+
+.section-head p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ========================================================================== */
+/* Kartu dan daftar buku                                                      */
+/* ========================================================================== */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fff;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(33, 29, 26, 0.07);
+}
+
+.cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 190px;
+    overflow: hidden;
+    padding: 15px;
+    background: linear-gradient(135deg, #f7f2e9, #eee5d7);
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    color: #a18a65;
+}
+
+.cover-placeholder[hidden] {
+    display: none;
+}
+
+.cover-placeholder svg {
+    width: 56px;
+    height: 56px;
+}
+
+.cover-placeholder span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.book-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 14px;
+}
+
+.category {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* Label kategori dan peringkat buku populer */
+.book-card-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+}
+
+.popular-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 7px;
+    border-radius: 20px;
+    background: #f6ead7;
+    color: #805a32;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Judul, pengarang, dan metadata buku */
+.book-title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.book-author {
+    min-height: 17px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.book-meta {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Status ketersediaan buku */
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    padding: 5px 8px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.available {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.unavailable {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+/* Tautan detail buku */
+.book-link {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 7px;
+}
+
+.book-link a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    border: 1px solid #e8d5b5;
+    border-radius: 8px;
+    color: #80583f;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.book-link a:hover {
+    background: var(--blue-light);
+}
+
+/* ========================================================================== */
+/* Pesan kosong dan galat                                                     */
+/* ========================================================================== */
+.empty {
+    grid-column: 1 / -1;
+    padding: 44px 20px;
+    border: 1px dashed #cbd5df;
+    border-radius: 13px;
+    background: #fff;
+    text-align: center;
+}
+
+.empty strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--navy);
+}
+
+.empty p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.alert {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border: 1px solid #f0d0ca;
+    border-radius: 10px;
+    background: #fff0ed;
+    color: #9c3026;
+    font-size: 12px;
+}
+
+/* ========================================================================== */
+/* Navigasi halaman dan footer                                                */
+/* ========================================================================== */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 24px;
+}
+
+.pagination a,
+.pagination span {
+    display: grid;
+    place-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: #475363;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagination .current {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: #fff;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 22px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ========================================================================== */
+/* Tampilan tablet                                                            */
+/* ========================================================================== */
+@media (max-width: 1000px) {
+    .book-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-form .search-actions {
+        display: flex;
+        grid-column: 1 / -1;
+        gap: 8px;
+    }
+
+    .search-actions .btn {
+        flex: 1;
+    }
+}
+
+/* ========================================================================== */
+/* Tampilan ponsel                                                            */
+/* ========================================================================== */
+@media (max-width: 650px) {
+    .site-header {
+        height: 64px;
+    }
+
+    .site-header .header-inner {
+        height: 64px;
+        min-height: 64px;
+        padding: 7px 16px;
+    }
+
+    .site-header .header-label {
+        display: none;
+    }
+
+    .site-header .brand-logo-wrap {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        min-height: 42px;
+        max-width: 42px;
+        max-height: 42px;
+    }
+
+    .site-header .brand-logo {
+        max-width: 42px;
+        max-height: 42px;
+    }
+
+    .hero-inner {
+        padding: 33px 16px 51px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .search-wrap {
+        padding: 0 13px;
+    }
+
+    .search-panel {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .search-form .search-actions {
+        grid-column: auto;
+    }
+
+    .page-content {
+        margin-top: 22px;
+        padding: 0 13px 30px;
+    }
+
+    .stats {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .stat {
+        gap: 9px;
+        padding: 11px;
+    }
+
+    .stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .stat-number {
+        font-size: 20px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cover {
+        height: 145px;
+        padding: 11px;
+    }
+
+    .book-info {
+        gap: 6px;
+        padding: 11px;
+    }
+
+    .book-title {
+        font-size: 12px;
+    }
+
+    .book-author {
+        font-size: 10px;
+    }
+
+    .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .section-head h2 {
+        font-size: 19px;
+    }
+
+    .result-count {
+        white-space: normal;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        gap: 4px;
+        padding: 18px 16px;
+    }
+}
+
+/* ========================================================================== */
+/* Tampilan ponsel dengan layar sangat kecil                                  */
+/* ========================================================================== */
+@media (max-width: 360px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cover {
+        height: 180px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+}
+
+/* ========================================================================== */
+/* Pengunci ukuran logo                                                       */
+/* ========================================================================== */
+.site-header .brand-logo-wrap,
+.site-header .brand-logo-wrap img.brand-logo {
+    box-sizing: border-box;
+}
+
+.site-header .brand-logo-wrap img.brand-logo {
+    position: static !important;
+    transform: none !important;
+    object-position: center;
+}
+
+@media (max-width: 650px) {
+    .site-header .brand-logo-wrap img.brand-logo {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* Mengurangi animasi apabila pengguna mengaktifkan preferensi minim gerakan. */
+@media (prefers-reduced-motion: reduce) {
+    .book-card {
+        transition: none;
+    }
+
+    .book-card:hover {
+        transform: none;
+    }
+}
+
+/* ========================================================================== */
+/* POPUP DETAIL BUKU OPAC                                                     */
+/* ========================================================================== */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.book-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.book-modal.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.book-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(25, 21, 18, 0.66);
+    backdrop-filter: blur(3px);
+    cursor: default;
+}
+
+.book-modal-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: min(940px, 100%);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
+}
+
+.book-modal.is-open .book-modal-dialog {
+    transform: translateY(0);
+}
+
+.book-modal-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.book-modal-close:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+.book-modal-close:focus-visible,
+.book-modal-backdrop:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.book-modal-content {
+    min-height: 150px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.modal-loading,
+.modal-message {
+    padding: 65px 25px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.modal-message-error {
+    color: #a33b31;
+}
+
+.modal-detail {
+    padding: 28px;
+}
+
+.modal-detail-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding-right: 42px;
+    margin-bottom: 22px;
+}
+
+.modal-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #9a794b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.modal-detail-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(21px, 3vw, 28px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.modal-author {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal-loan-badge {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f5f2ee;
+    color: #75695d;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.modal-book-main {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 25px;
+}
+
+.modal-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 270px;
+    padding: 15px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f7f2e9, #eee5d7);
+}
+
+.modal-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #a18a65;
+}
+
+.modal-cover-placeholder[hidden] {
+    display: none;
+}
+
+.modal-cover-placeholder span {
+    font-size: 55px;
+}
+
+.modal-cover-placeholder small {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.modal-book-info {
+    min-width: 0;
+}
+
+.modal-category {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.modal-availability {
+    display: inline-flex;
+    margin-bottom: 17px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.modal-available {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.modal-unavailable {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.modal-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+    border-top: 1px solid var(--line);
+}
+
+.modal-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-fact span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.modal-fact strong {
+    color: var(--ink);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.modal-description,
+.modal-exemplars {
+    margin-top: 25px;
+    padding-top: 21px;
+    border-top: 1px solid var(--line);
+}
+
+.modal-description h3,
+.modal-section-heading h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.modal-description p {
+    margin: 9px 0 0;
+    color: #514b44;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.modal-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.modal-section-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.modal-copy-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex: 0 0 auto;
+}
+
+.modal-copy-summary strong {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 10px;
+}
+
+.modal-copy-summary small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.modal-copy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.modal-copy-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.modal-copy-card:hover {
+    border-color: #d8c2a4;
+    background: #fdfbf8;
+}
+
+.modal-copy-number {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-copy-number span,
+.modal-copy-row > span:first-child {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.modal-copy-number strong {
+    color: var(--navy);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.modal-copy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.modal-copy-row > strong {
+    color: var(--ink);
+    font-size: 10px;
+}
+
+.modal-copy-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.modal-status-available {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.modal-status-borrowed {
+    background: var(--amber-bg);
+    color: var(--amber);
+}
+
+.modal-status-damaged {
+    background: #fff0ed;
+    color: #a33b31;
+}
+
+.modal-status-other {
+    background: #f1ede7;
+    color: #655b50;
+}
+
+.modal-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+}
+
+.modal-page-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.modal-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: #62594f;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+a.modal-page-link:hover {
+    border-color: var(--gold);
+    background: var(--blue-light);
+}
+
+.modal-page-link.current {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.modal-empty {
+    padding: 24px;
+    border: 1px dashed #d8cfc4;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    .book-modal {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .book-modal-dialog {
+        width: 100%;
+        max-height: 94vh;
+        max-height: 94dvh;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(20px);
+    }
+
+    .modal-detail {
+        padding: 23px 16px;
+    }
+
+    .modal-detail-heading {
+        flex-direction: column;
+        gap: 8px;
+        padding-right: 35px;
+        margin-bottom: 18px;
+    }
+
+    .modal-detail-heading h2 {
+        font-size: 21px;
+    }
+
+    .modal-loan-badge {
+        align-self: flex-start;
+    }
+
+    .modal-book-main {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .modal-cover {
+        height: 155px;
+        padding: 8px;
+    }
+
+    .modal-category {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    .modal-availability {
+        margin-bottom: 10px;
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .modal-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-fact {
+        padding: 7px 0;
+    }
+
+    .modal-fact span {
+        font-size: 9px;
+    }
+
+    .modal-fact strong {
+        font-size: 10px;
+    }
+
+    .modal-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .modal-copy-summary {
+        align-items: flex-start;
+    }
+
+    .modal-copy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .modal-copy-card {
+        padding: 10px;
+    }
+
+    .modal-pagination {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .modal-book-main {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .modal-cover {
+        height: 135px;
+    }
+
+    .modal-copy-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-modal,
+    .book-modal-dialog,
+    .book-modal-close,
+    .modal-copy-card {
+        transition: none;
+    }
+}
+

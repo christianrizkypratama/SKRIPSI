@@ -1,0 +1,682 @@
+/* =========================================================
+   HALAMAN KUNJUNGAN PERPUSTAKAAN
+   Layout bersama: admin-layouts.css, sidebar.css, topbar.css
+   Tema: Cream, Gold, Dark Brown
+   ========================================================= */
+
+.visit-page,
+.visit-page *,
+.visit-page *::before,
+.visit-page *::after {
+    box-sizing: border-box;
+}
+
+.visit-page {
+    width: 100%;
+    max-width: 1400px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 18px 20px 30px;
+    color: var(--admin-text, #292521);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.visit-page [hidden] {
+    display: none !important;
+}
+
+/* Judul halaman */
+.visit-heading {
+    min-width: 0;
+    margin: 6px 0 17px;
+}
+
+.visit-heading h1 {
+    margin: 0 0 5px;
+    color: var(--admin-text, #292521);
+    font-size: clamp(26px, 2.5vw, 32px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+}
+
+.visit-heading p {
+    max-width: 820px;
+    margin: 0;
+    color: var(--admin-muted, #827b73);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Notifikasi */
+.visit-alert {
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.visit-alert-success {
+    border-color: #cce9d7;
+    background: #edf8f0;
+    color: #23623b;
+}
+
+.visit-alert-danger {
+    border-color: #f1cfcb;
+    background: #fff0ee;
+    color: #9f3026;
+}
+
+/* Ringkasan kunjungan */
+.visit-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 15px;
+}
+
+.visit-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 118px;
+    padding: 14px 16px;
+    border: 1px solid var(--admin-border, #ebe5dc);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35, 28, 20, .025);
+}
+
+.visit-stat-label {
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.visit-stat-value {
+    margin: 6px 0 4px;
+    color: var(--admin-text, #292521);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.visit-stat-note {
+    margin-top: auto;
+    color: var(--admin-muted, #827b73);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* Panel */
+.visit-panel {
+    min-width: 0;
+    margin: 0 0 15px;
+    padding: 17px;
+    border: 1px solid var(--admin-border, #ebe5dc);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35, 28, 20, .025);
+}
+
+.visit-panel h2 {
+    margin: 0 0 5px;
+    color: var(--admin-text, #292521);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.visit-description {
+    max-width: 900px;
+    margin: 0 0 14px;
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Form pencarian */
+.visit-search {
+    display: grid;
+    grid-template-columns: minmax(145px, 175px) minmax(220px, 1fr) auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    max-width: 980px;
+    margin: 0;
+}
+
+.visit-search.visit-search-has-reset {
+    grid-template-columns: minmax(145px, 175px) minmax(220px, 1fr) auto auto;
+}
+
+.visit-search input,
+.visit-search select,
+.visit-month-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #ded7ce;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: var(--admin-text, #292521);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.visit-search input::placeholder {
+    color: #a49b90;
+}
+
+.visit-search input:focus,
+.visit-search select:focus,
+.visit-month-select:focus {
+    border-color: var(--admin-accent, #c49a58);
+    box-shadow: 0 0 0 3px rgba(196, 154, 88, .14);
+}
+
+.visit-search-hint {
+    margin: 7px 0 0;
+    color: var(--admin-muted, #827b73);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Tombol */
+.visit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.visit-btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.visit-btn-primary {
+    border-color: #b98b49;
+    background: #c49a58;
+    color: #29231e;
+}
+
+.visit-btn-primary:hover:not(:disabled) {
+    border-color: #a97c3d;
+    background: #b88948;
+    color: #29231e;
+}
+
+.visit-btn-secondary {
+    border-color: #e4dbcf;
+    background: #f7f4ef;
+    color: #493f34;
+}
+
+.visit-btn-secondary:hover:not(:disabled) {
+    border-color: #d9cfc1;
+    background: #eee8df;
+    color: #493f34;
+}
+
+.visit-btn:disabled {
+    opacity: .62;
+    cursor: not-allowed;
+}
+
+.visit-page :is(button, a, input, select):focus-visible {
+    outline: 2px solid rgba(196, 154, 88, .55);
+    outline-offset: 2px;
+}
+
+/* Hasil pencarian */
+.visit-search-results {
+    min-width: 0;
+    margin-top: 18px;
+}
+
+.visit-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 10px;
+}
+
+.visit-results-title {
+    margin: 0;
+    color: var(--admin-text, #292521);
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.visit-results-count {
+    color: var(--admin-muted, #827b73);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Header riwayat */
+.visit-archive-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.visit-archive-head > div:first-child {
+    min-width: 0;
+}
+
+.visit-archive-head h2 {
+    margin: 0 0 5px;
+}
+
+.visit-archive-head p {
+    margin: 0;
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.visit-archive-total {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    color: #6f6256;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.visit-archive-total strong {
+    color: #302820;
+    font-size: 23px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.visit-archive-total small {
+    color: var(--admin-muted, #827b73);
+    font-size: 11px;
+}
+
+/* Filter bulan */
+.visit-month-select-row {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 390px) 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 13px;
+    padding: 11px 13px;
+    border: 1px solid #e9e3dc;
+    border-radius: 8px;
+    background: #faf8f5;
+}
+
+.visit-month-select-row label {
+    color: #51483f;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.visit-month-select-row form {
+    min-width: 0;
+    margin: 0;
+}
+
+.visit-month-select {
+    min-height: 40px;
+    padding: 8px 30px 8px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.visit-month-count {
+    justify-self: end;
+    color: #805a39;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* Tabel */
+.visit-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    max-height: 520px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #eee8df;
+    border-radius: 8px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+}
+
+.visit-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #403a33;
+    font-size: 13px;
+}
+
+.visit-archive .visit-table {
+    min-width: 850px;
+}
+
+.visit-table th,
+.visit-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--admin-border, #ebe5dc);
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.visit-table th {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: #f8f5f0;
+    color: #756d63;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.visit-table tbody tr {
+    background: #fff;
+}
+
+.visit-table tbody tr:hover td {
+    background: #fdfbf8;
+}
+
+.visit-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.visit-primary {
+    color: var(--admin-text, #292521);
+    font-weight: 700;
+}
+
+.visit-method {
+    color: #66533b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.visit-empty {
+    padding: 24px 14px !important;
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center !important;
+}
+
+/* Status */
+.visit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.visit-badge-done {
+    background: #e9f6ee;
+    color: #216343;
+}
+
+.visit-badge-pending {
+    background: #fff4df;
+    color: #8b5d13;
+}
+
+.visit-action-form {
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .visit-page {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .visit-search,
+    .visit-search.visit-search-has-reset {
+        grid-template-columns: minmax(135px, 160px) minmax(0, 1fr);
+    }
+
+    .visit-search select,
+    .visit-search input {
+        grid-column: 1 / -1;
+    }
+
+    .visit-search .visit-btn {
+        width: 100%;
+    }
+
+    .visit-month-select-row {
+        grid-template-columns: 1fr minmax(0, 2fr);
+    }
+
+    .visit-month-count {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+/* Ponsel */
+@media (max-width: 600px) {
+    .visit-page {
+        padding: 14px 12px 24px;
+        font-size: 13px;
+    }
+
+    .visit-heading {
+        margin: 4px 0 13px;
+    }
+
+    .visit-heading h1 {
+        font-size: 24px;
+    }
+
+    .visit-heading p {
+        font-size: 13px;
+    }
+
+    .visit-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .visit-stat {
+        min-height: 105px;
+        padding: 11px;
+    }
+
+    .visit-stat-label {
+        font-size: 12px;
+    }
+
+    .visit-stat-value {
+        font-size: 24px;
+    }
+
+    .visit-stat-note {
+        font-size: 11px;
+    }
+
+    .visit-panel {
+        margin-bottom: 12px;
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+    .visit-panel h2 {
+        font-size: 17px;
+    }
+
+    .visit-description {
+        font-size: 12px;
+    }
+
+    .visit-search,
+    .visit-search.visit-search-has-reset {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .visit-search select,
+    .visit-search input,
+    .visit-search .visit-btn {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .visit-search-hint {
+        font-size: 11px;
+    }
+
+    .visit-results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .visit-archive-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .visit-archive-total {
+        align-items: flex-start;
+    }
+
+    .visit-month-select-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .visit-month-select-row form,
+    .visit-month-select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .visit-month-count {
+        grid-column: 1;
+        justify-self: start;
+    }
+
+    .visit-table-wrap {
+        max-height: 440px;
+    }
+
+    .visit-table th,
+    .visit-table td {
+        padding: 9px 10px;
+    }
+}
+
+/* Ponsel kecil */
+@media (max-width: 380px) {
+    .visit-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .visit-stat {
+        min-height: 0;
+    }
+}
+
+/* Cetak */
+@media print {
+    .admin-sidebar,
+    .sidebar-overlay,
+    .admin-topbar,
+    .visit-search,
+    .visit-search-hint,
+    .visit-action-form,
+    .visit-month-select-row {
+        display: none !important;
+    }
+
+    .visit-page {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .visit-panel,
+    .visit-stat {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .visit-table-wrap {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .visit-table,
+    .visit-archive .visit-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 9px !important;
+    }
+
+    .visit-table th {
+        position: static !important;
+    }
+
+    .visit-table th,
+    .visit-table td {
+        padding: 6px !important;
+    }
+}

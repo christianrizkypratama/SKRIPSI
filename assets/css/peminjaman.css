@@ -1,0 +1,964 @@
+/* =====================================================
+   PEMINJAMAN BUKU
+   Tema: Cream, Gold, dan Dark Brown
+   CSS terintegrasi, ringkas, dan responsif
+   ===================================================== */
+
+:root {
+    --loan-text: var(--admin-text, #292521);
+    --loan-muted: var(--admin-muted, #827b73);
+    --loan-border: var(--admin-border, #ebe5dc);
+    --loan-gold: var(--admin-accent, #c49a58);
+    --loan-gold-dark: #8d6237;
+    --loan-cream: #faf6ee;
+    --loan-danger: #a43d31;
+}
+/* Area halaman dan header */
+
+.loan-page {
+    font-size: 14px;
+    line-height: 1.6;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 20px 26px;
+    color: var(--loan-text);
+}
+
+.loan-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0 14px;
+}
+
+.loan-heading h1 {
+    margin: 0 0 5px;
+    color: var(--loan-text);
+    font-size: clamp(26px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.loan-heading p,
+.loan-description {
+    margin: 0;
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.loan-description {
+    margin-bottom: 12px;
+}
+
+.loan-list-description {
+    margin: 3px 0 0;
+}
+/* Notifikasi */
+
+.loan-alert {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.loan-alert-success {
+    border-color: #cce9d7;
+    background: #edf8f0;
+    color: #23623b;
+}
+
+.loan-alert-danger {
+    border-color: #f1cfcb;
+    background: #fff0ee;
+    color: #9f3026;
+}
+/* Ringkasan */
+
+.loan-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.loan-summary-card {
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid var(--loan-border);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35, 28, 20, .025);
+}
+
+.loan-summary-label {
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.loan-summary-value {
+    margin: 5px 0 3px;
+    color: var(--loan-text);
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.loan-summary-note {
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.4;
+}
+/* Panel dan form */
+
+.loan-panel {
+    min-width: 0;
+    margin-bottom: 14px;
+    padding: 16px;
+    border: 1px solid var(--loan-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(35, 28, 20, .025);
+}
+
+.loan-panel h2 {
+    margin: 0 0 5px;
+    color: var(--loan-text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.loan-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 11px;
+}
+
+.loan-field {
+    position: relative;
+    min-width: 0;
+}
+
+.loan-field > label {
+    display: block;
+    margin: 0 0 5px;
+    color: #4c463f;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.loan-field input:not([type="checkbox"]):not([type="hidden"]),
+.loan-field select,
+.loan-field textarea,
+.loan-search input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 37px;
+    padding: 8px 10px;
+    border: 1px solid #ded7ce;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--loan-text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.loan-field textarea {
+    min-height: 68px;
+    resize: vertical;
+}
+
+.loan-field input[type="hidden"] {
+    display: none !important;
+}
+
+.loan-field input::placeholder,
+.loan-field textarea::placeholder,
+.loan-search input::placeholder {
+    color: #aaa197;
+}
+
+.loan-field input:focus,
+.loan-field select:focus,
+.loan-field textarea:focus,
+.loan-search input:focus,
+.student-search-input:focus,
+.book-title-search:focus,
+.book-number-input:focus {
+    outline: 2px solid rgba(196, 154, 88, .18);
+    border-color: var(--loan-gold);
+}
+
+.loan-field input:disabled,
+.loan-field select:disabled,
+.loan-field textarea:disabled {
+    background: #f7f5f1;
+    color: #999087;
+    cursor: not-allowed;
+}
+/* Pencarian dan pemilihan siswa */
+
+.student-picker {
+    position: relative;
+    width: 100%;
+}
+
+.student-picker .student-search-input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 37px;
+    padding: 8px 10px;
+    border: 1px solid #ded7ce;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--loan-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.student-search-help,
+.loan-copy-help {
+    margin: 5px 0 0;
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.student-suggestions,
+.book-title-suggestions {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 4px;
+    border: 1px solid #e4d8c8;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(35, 28, 20, .12);
+}
+
+.student-suggestions[hidden],
+.student-selection-status[hidden],
+.book-title-suggestions[hidden] {
+    display: none !important;
+}
+
+.student-suggestion-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-bottom: 1px solid #f0ebe4;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--loan-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.student-suggestion-option:last-child {
+    border-bottom: 0;
+}
+
+.student-suggestion-option:hover,
+.student-suggestion-option.is-active {
+    background: var(--loan-cream);
+}
+
+.student-suggestion-name {
+    color: #302a24;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.student-suggestion-meta {
+    margin-top: 2px;
+    color: var(--loan-muted);
+    font-size: 14px;
+}
+
+.student-suggestion-empty,
+.book-title-suggestion-empty {
+    padding: 11px;
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.student-selection-status {
+    margin: 6px 0 0;
+    padding: 7px 9px;
+    border: 1px solid #d5e8d7;
+    border-radius: 7px;
+    background: #f0f8f0;
+    color: #32633b;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.student-selection-status.is-blocked {
+    border-color: #f0d0ca;
+    background: #fff0ed;
+    color: #9c3026;
+}
+/* Tombol */
+
+.loan-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 35px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.loan-btn-primary {
+    border-color: var(--loan-gold);
+    background: var(--loan-gold);
+    color: #292521;
+}
+
+.loan-btn-primary:hover:not(:disabled) {
+    border-color: #b88c4b;
+    background: #b88c4b;
+}
+
+.loan-btn-secondary {
+    border-color: #e6dfd5;
+    background: #f1eee9;
+    color: #3c352e;
+}
+
+.loan-btn-secondary:hover:not(:disabled) {
+    background: #eae5dd;
+}
+
+.loan-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.loan-btn:focus-visible {
+    outline: 2px solid var(--loan-gold);
+    outline-offset: 2px;
+}
+
+.loan-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #eee8df;
+}
+/* Pemilihan buku dan eksemplar */
+
+.loan-book-selection {
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 1px solid var(--loan-border);
+}
+
+.loan-book-selection-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+.loan-book-selection-heading h3 {
+    margin: 0 0 4px;
+    color: var(--loan-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.loan-book-selection-heading p {
+    margin: 0;
+}
+
+#addBookGroup {
+    flex: 0 0 auto;
+}
+
+.loan-book-groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.loan-book-group {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--loan-border);
+    border-radius: 10px;
+    background: #fffdfa;
+}
+
+.loan-accession-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.loan-accession-search .book-number-input {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.book-lookup-result {
+    min-height: 0;
+    margin: 5px 0 0;
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.book-lookup-result.loan-alert-danger {
+    margin-top: 6px;
+    padding: 7px 9px;
+}
+
+.loan-book-group-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.book-title-search-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.book-title-search-wrap .book-title-search {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.book-title-suggestion {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--loan-text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.book-title-suggestion:hover,
+.book-title-suggestion:focus {
+    outline: none;
+    background: var(--loan-cream);
+}
+
+.book-title-suggestion strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.book-title-suggestion small {
+    display: block;
+    margin-top: 2px;
+    color: var(--loan-muted);
+    font-size: 14px;
+}
+
+.loan-copy-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+}
+
+.loan-book-availability {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    width: fit-content;
+    margin: 0 0 2px;
+    padding: 5px 9px;
+    border: 1px solid #e9ddcb;
+    border-radius: 20px;
+    background: #f8f1e7;
+    color: var(--loan-gold-dark);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.loan-copy-options > label.loan-copy-option {
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 43px;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    gap: 9px !important;
+    border: 1px solid var(--loan-border) !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: var(--loan-text) !important;
+    text-align: left !important;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.loan-copy-options > label.loan-copy-option:hover {
+    border-color: #c9ad87 !important;
+    background: #fdfaf5 !important;
+}
+
+.loan-copy-option input[type="checkbox"] {
+    display: inline-block !important;
+    position: static !important;
+    flex: 0 0 16px !important;
+    box-sizing: border-box !important;
+    width: 16px !important;
+    min-width: 16px !important;
+    max-width: 16px !important;
+    height: 16px !important;
+    min-height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    accent-color: var(--loan-gold-dark);
+    cursor: pointer;
+}
+
+.loan-copy-option-text {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--loan-text) !important;
+    font-size: 14px !important;
+    font-weight: 550;
+    line-height: 1.4;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+.loan-copy-options > label.loan-copy-option.is-selected {
+    border-color: #c5a16c !important;
+    background: #faf4e9 !important;
+}
+
+.loan-copy-options > label.loan-copy-option.is-disabled {
+    opacity: .5;
+    background: #f7f5f2 !important;
+    cursor: not-allowed;
+}
+
+.loan-copy-option.is-disabled input {
+    cursor: not-allowed;
+}
+
+.loan-book-placeholder,
+.loan-book-empty {
+    box-sizing: border-box;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: 11px 12px;
+    border: 1px dashed var(--loan-border);
+    border-radius: 8px;
+    background: #faf8f5;
+    color: var(--loan-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.loan-book-empty {
+    border-style: solid;
+    text-align: center;
+}
+/* Toolbar dan pencarian transaksi */
+
+.loan-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+}
+
+.loan-toolbar > div {
+    min-width: 0;
+}
+
+.loan-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: min(100%, 470px);
+}
+
+.loan-search input {
+    flex: 1 1 180px;
+}
+/* Tabel transaksi: scroll vertikal, horizontal, dan header sticky */
+
+.loan-table-wrap {
+    width: 100%;
+    max-height: 520px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--loan-border);
+    border-radius: 9px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+}
+
+.loan-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #403a33;
+    font-size: 14px;
+}
+
+.loan-table th,
+.loan-table td {
+    padding: 9px 9px;
+    border-bottom: 1px solid var(--loan-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.loan-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f8f5f0;
+    color: #756d63;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.loan-table tbody tr {
+    background: #fff;
+    transition: background .15s ease;
+}
+
+.loan-table tbody tr:hover {
+    background: #fdfbf8;
+}
+
+.loan-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.loan-primary-text {
+    color: #76552f;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.loan-empty {
+    padding: 20px 12px !important;
+    color: var(--loan-muted);
+    text-align: center !important;
+    line-height: 1.5;
+}
+/* Badge status */
+
+.loan-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.loan-badge-active {
+    border-color: #ead8b9;
+    background: #faf2e4;
+    color: #8a642f;
+}
+
+.loan-badge-late {
+    border-color: #f0d0ca;
+    background: #fff0ed;
+    color: #a43d31;
+}
+
+.loan-badge-closed {
+    border-color: #cce9d7;
+    background: #edf8f0;
+    color: #28613a;
+}
+/* Catatan penjelas di bawah tabel */
+
+.loan-hint {
+    margin-top: 11px;
+    padding: 10px 12px;
+    border: 1px solid #e7dfd3;
+    border-radius: 8px;
+    background: #faf8f4;
+    color: #74695d;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.loan-hint strong {
+    color: #4c463f;
+}
+
+.loan-hint code {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: #f0ebe3;
+    color: #76552f;
+    font-size: 14px;
+}
+/* Tablet */
+
+@media (max-width: 950px) {
+    .loan-page {
+        padding: 16px 15px 22px;
+    }
+    .loan-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .loan-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .loan-search {
+        width: 100%;
+        max-width: 100%;
+    }
+    .loan-table-wrap {
+        max-height: 480px;
+    }
+}
+/* Ponsel */
+
+@media (max-width: 640px) {
+    .loan-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .loan-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+    .loan-page {
+        padding: 13px 11px 20px;
+    }
+    .loan-heading {
+        margin: 4px 0 12px;
+    }
+    .loan-summary {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+    .loan-summary-card {
+        padding: 9px 8px;
+        border-radius: 9px;
+    }
+    .loan-summary-label {
+        font-size: 14px;
+    }
+    .loan-summary-value {
+        margin: 4px 0 0;
+        font-size: 20px;
+    }
+    .loan-summary-note {
+        display: none;
+    }
+    .loan-panel {
+        padding: 13px;
+        margin-bottom: 12px;
+    }
+    .loan-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+    .loan-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .loan-form-actions .loan-btn {
+        width: 100%;
+    }
+    .loan-book-selection-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    #addBookGroup {
+        align-self: flex-start;
+    }
+    .loan-book-group {
+        padding: 11px;
+    }
+    .loan-book-group-header {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+.loan-copy-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .loan-search {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .loan-search input {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+    .loan-search .loan-btn {
+        min-width: 78px;
+    }
+    .loan-table-wrap {
+        max-height: 440px;
+    }
+    .loan-table {
+        min-width: 850px;
+    }
+    .loan-hint {
+        padding: 9px 10px;
+    }
+}
+
+/* PENYESUAIAN PEMINJAMAN: layout bersama, font, dan popup */
+.loan-page{max-width:1500px;padding:12px 20px 34px;font-size:15px}
+.loan-heading{align-items:center;margin:8px 0 20px}
+.loan-heading h1{font-size:clamp(28px,2.4vw,34px);font-weight:750;letter-spacing:-.02em}
+.loan-heading p,.loan-description{font-size:15px;line-height:1.65}
+.loan-add-button{min-height:43px;flex:0 0 auto;padding-inline:17px;font-size:14px}
+.loan-summary{gap:14px;margin-bottom:19px}
+.loan-summary-card{padding:17px 19px;border-radius:12px}
+.loan-summary-label{font-size:14px}
+.loan-summary-value{font-size:29px}
+.loan-summary-note{font-size:13px}
+.loan-panel{padding:20px;border-radius:13px}
+.loan-panel h2{font-size:20px}
+.loan-field>label{font-size:14px}
+.loan-field input:not([type="checkbox"]):not([type="hidden"]),.loan-field select,.loan-search input,.student-picker .student-search-input{min-height:44px;padding:10px 12px;font-size:15px}
+.loan-btn{min-height:40px;padding:9px 14px;font-size:14px}
+.student-suggestion-name,.book-title-suggestion strong{font-size:15px}
+.student-suggestion-meta,.student-search-help,.loan-copy-help,.book-title-suggestion small{font-size:13px}
+.loan-table{font-size:14px}
+.loan-table th{font-size:13px}
+.loan-table th,.loan-table td{padding:12px 11px}
+.loan-table td:nth-child(4){min-width:230px;max-width:390px;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.loan-table td:nth-child(5){text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.loan-badge{font-size:12px}
+.loan-hint{font-size:13px}
+
+/* Topbar seragam dengan halaman admin lainnya */
+.admin-main-wrap>.admin-topbar{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding-inline:20px;gap:14px}
+.admin-main-wrap>.admin-topbar .topbar-left{min-width:0;flex:1 1 auto}
+.admin-main-wrap>.admin-topbar .topbar-heading{min-width:0}
+.admin-main-wrap>.admin-topbar .topbar-opac-link{flex:0 1 auto;max-width:220px;white-space:normal;overflow-wrap:anywhere;text-align:right}
+
+/* Popup catat peminjaman */
+dialog.loan-modal{box-sizing:border-box;width:min(1080px,calc(100% - 30px));max-width:1080px;max-height:min(94vh,900px);margin:auto;padding:0;overflow-x:hidden;overflow-y:auto;border:1px solid #e8dfd3;border-radius:16px;background:#fff;color:#292521;box-shadow:0 22px 70px rgba(0,0,0,.24)}
+dialog.loan-modal::backdrop{background:rgba(31,25,20,.58);backdrop-filter:blur(2px)}
+dialog.loan-modal[open]{animation:loanModalEnter .18s ease-out}
+@keyframes loanModalEnter{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.loan-modal-panel{min-width:0;margin:0;padding:0;overflow:visible;border:0;border-radius:inherit;background:#fff;box-shadow:none}
+.loan-modal-heading{position:sticky;z-index:60;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:21px 24px 17px;border-bottom:1px solid #eee7dc;background:#fff}
+.loan-modal-eyebrow{display:block;margin-bottom:6px;color:#a5793e;font-size:11px;font-weight:800;letter-spacing:.11em;line-height:1.45}
+.loan-modal-heading h2{margin:0 0 5px;color:#292521;font-size:23px;font-weight:750}
+.loan-modal-heading .loan-description{max-width:850px;margin:0;color:#81766a;font-size:14px}
+.loan-modal-close{display:grid;width:39px;height:39px;flex:0 0 39px;place-items:center;border:0;border-radius:9px;background:#f5f1eb;color:#6c5c4c;cursor:pointer;font-family:inherit;font-size:27px;line-height:1}
+.loan-modal-close:hover{background:#eee5d8}
+.loan-modal-panel>.loan-alert{margin:16px 24px 0}
+.loan-modal-panel>#loanForm{padding:20px 24px 22px}
+.loan-modal-panel .loan-form-grid{gap:15px}
+.loan-modal-panel .loan-book-selection{margin-top:21px;padding-top:18px}
+.loan-modal-panel .loan-book-group{padding:15px}
+.loan-modal-panel .loan-form-actions{position:sticky;z-index:55;bottom:-22px;margin:19px -24px -22px;padding:14px 24px 18px;border-top:1px solid #eee7dc;background:rgba(253,251,248,.98)}
+.loan-modal-panel .loan-form-actions .loan-btn{min-height:43px}
+.loan-modal-panel .loan-book-groups{gap:13px}
+.loan-modal-panel .student-suggestions,.loan-modal-panel .book-title-suggestions{z-index:90}
+.loan-page :is(button,a,input,select):focus-visible,.loan-modal :is(button,a,input,select):focus-visible{outline:2px solid rgba(196,154,88,.58);outline-offset:2px}
+
+/* Tablet dan ponsel */
+@media(max-width:950px){
+ .loan-page{padding-inline:16px}
+ .loan-heading{align-items:flex-start}
+ .loan-modal-panel>#loanForm{padding-inline:19px}
+ .loan-modal-panel .loan-form-actions{margin-inline:-19px;padding-inline:19px}
+}
+@media(max-width:640px){
+ .loan-page{padding:10px 12px 25px}
+ .loan-heading{align-items:stretch;flex-direction:column;gap:13px;margin:10px 0 17px}
+ .loan-heading h1{font-size:27px}
+ .loan-heading p,.loan-description{font-size:14px}
+ .loan-add-button{width:100%}
+ .loan-summary{gap:9px;margin-bottom:15px}
+ .loan-summary-card{padding:13px}
+ .loan-summary-value{font-size:25px}
+ .loan-panel{padding:15px}
+ .loan-modal{width:calc(100% - 16px);max-height:94vh;border-radius:13px}
+ .loan-modal-heading{padding:17px 16px 14px}
+ .loan-modal-heading h2{font-size:20px}
+ .loan-modal-heading .loan-description{font-size:13px}
+ .loan-modal-close{width:35px;height:35px;flex-basis:35px}
+ .loan-modal-panel>.loan-alert{margin-inline:16px}
+ .loan-modal-panel>#loanForm{padding:16px 16px 18px}
+ .loan-modal-panel .loan-form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .loan-modal-panel .loan-book-group{padding:11px}
+ .loan-modal-panel .loan-form-actions{bottom:-18px;align-items:stretch;flex-direction:column;margin:16px -16px -18px;padding:12px 16px 15px}
+ .loan-modal-panel .loan-form-actions .loan-btn{width:100%}
+ .loan-table{min-width:850px}
+ .admin-main-wrap>.admin-topbar{padding-inline:14px;gap:9px}
+ .admin-main-wrap>.admin-topbar .topbar-opac-link{max-width:125px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){dialog.loan-modal[open]{animation:none}}
+

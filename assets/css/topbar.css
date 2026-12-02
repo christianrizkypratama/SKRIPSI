@@ -1,0 +1,248 @@
+
+/* =========================================
+   TOPBAR ADMIN
+   Perpustakaan SMPN 1 Trangkil
+   ========================================= */
+
+.admin-topbar {
+    position: sticky;
+    z-index: 800;
+    top: 0;
+
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    box-sizing: border-box;
+    padding: 13px 28px;
+
+    border-bottom: 1px solid #e9e1d7;
+    background: #fff;
+
+    box-shadow: 0 2px 8px rgba(45,35,24,.035);
+}
+
+/* =========================================
+   BAGIAN KIRI
+   ========================================= */
+
+.topbar-left {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+}
+
+/* =========================================
+   JUDUL DAN DESKRIPSI
+   ========================================= */
+
+.topbar-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar-heading h1 {
+    display: block;
+    margin: 0;
+
+    overflow-wrap: break-word;
+
+    color: #29231e;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.topbar-heading p {
+    margin: 4px 0 0;
+
+    color: #81766a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   LINK KATALOG OPAC
+   ========================================= */
+
+.topbar-opac-link {
+    display: inline-flex;
+    min-height: 40px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 14px;
+
+    border: 1px solid #eadfce;
+    border-radius: 8px;
+
+    background: #fffdf9;
+    color: #76552c;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    transition: background .16s ease, border-color .16s ease;
+}
+
+.topbar-opac-link:hover {
+    border-color: #c49a58;
+    background: #faf4e9;
+}
+
+/* =========================================
+   TOMBOL HAMBURGER
+   ========================================= */
+
+.sidebar-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 7px;
+
+    border: 1px solid #e8dfd2;
+    border-radius: 8px;
+
+    background: #fff;
+    cursor: pointer;
+}
+
+.sidebar-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+
+    border-radius: 2px;
+    background: #493a2c;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+    .admin-topbar {
+        padding: 12px 20px;
+    }
+
+    .topbar-heading h1 {
+        font-size: 20px;
+    }
+
+    .topbar-heading p {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 760px) {
+
+    .admin-topbar {
+        min-height: 70px;
+        gap: 10px;
+        padding: 10px 14px;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+    }
+
+    .topbar-left {
+        gap: 10px;
+    }
+
+    .topbar-heading h1 {
+        font-size: 18px;
+    }
+
+    .topbar-heading p {
+        max-width: 48vw;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .topbar-opac-link {
+        min-height: 36px;
+        gap: 5px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   HP KECIL
+   ========================================= */
+
+@media (max-width: 420px) {
+
+    .admin-topbar {
+        min-height: 66px;
+        gap: 7px;
+        padding: 9px 10px;
+    }
+
+    .topbar-left {
+        gap: 8px;
+    }
+
+    .sidebar-toggle {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .topbar-heading h1 {
+        font-size: 16px;
+    }
+
+    .topbar-heading p {
+        max-width: 42vw;
+        overflow: hidden;
+
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .topbar-opac-link {
+        min-height: 34px;
+        gap: 4px;
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   AKSESIBILITAS
+   ========================================= */
+
+.topbar-opac-link:focus-visible,
+.sidebar-toggle:focus-visible {
+    outline: 2px solid #c49a58;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar-opac-link {
+        transition: none;
+    }
+}

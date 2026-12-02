@@ -1,0 +1,1006 @@
+/* =====================================================
+   KATEGORI BUKU
+   Tema gold, cream, dark brown
+   Tipografi mengikuti Dashboard Admin
+   File: assets/css/kategori.css
+   ===================================================== */
+
+/* Halaman kategori: tidak mengubah layout global admin */
+.category-page {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Judul halaman */
+.category-page-heading {
+    margin: 6px 0 22px;
+}
+
+.category-page-heading h1 {
+    margin: 0 0 7px;
+    color: var(--admin-text, #292521);
+    font-size: clamp(26px, 2.5vw, 32px);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.category-page-heading p {
+    margin: 0;
+    color: var(--admin-muted, #827b73);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Ringkasan */
+.category-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.category-summary-card {
+    min-width: 0;
+    padding: 17px 18px;
+    border: 1px solid var(--admin-border, #ebe5dc);
+    border-radius: 11px;
+    background: #fff;
+}
+
+.category-summary-label {
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.category-summary-value {
+    margin-top: 6px;
+    color: var(--admin-text, #292521);
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+/* Layout utama */
+.category-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, .72fr) minmax(0, 1.7fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.category-panel {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--admin-border, #ebe5dc);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.category-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.category-panel-heading h2 {
+    margin: 0 0 5px;
+    color: var(--admin-text, #292521);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.category-panel-heading p {
+    margin: 0;
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Form */
+.category-panel .form-group {
+    margin-bottom: 15px;
+}
+
+.category-panel label {
+    display: block;
+    margin-bottom: 7px;
+    color: #4c463f;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.category-panel .form-control,
+.category-search .form-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #ded7ce;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--admin-text, #292521);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.category-panel textarea.form-control {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.category-panel .form-control:focus,
+.category-search .form-control:focus {
+    outline: 2px solid rgba(196, 154, 88, .18);
+    border-color: var(--admin-accent, #c49a58);
+}
+
+/* Tombol */
+.category-form-actions,
+.category-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-panel .btn,
+.category-search .btn,
+.category-btn-secondary,
+.category-actions a,
+.category-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.category-panel .btn,
+.category-search .btn {
+    border: 0;
+    background: var(--admin-accent, #c49a58);
+    color: var(--admin-sidebar, #211d1a);
+}
+
+.category-panel .btn:hover,
+.category-search .btn:hover {
+    filter: brightness(.96);
+}
+
+.category-btn-secondary,
+.category-actions a {
+    border: 1px solid #e6dfd5;
+    background: #f1eee9;
+    color: #3c352e;
+}
+
+.category-btn-secondary:hover,
+.category-actions a:hover {
+    background: #eae5dd;
+}
+
+.category-delete-button {
+    border: 1px solid #edd4d1;
+    background: #fff;
+    color: #b4433c;
+}
+
+.category-delete-button:hover {
+    background: #fff0ee;
+    color: #962f29;
+}
+
+.category-actions form,
+.category-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* Pencarian */
+.category-search {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.category-search .form-control {
+    flex: 1;
+}
+
+/* Tabel */
+.category-table-wrap {
+    width: 100%;
+    max-height: 540px;
+    overflow: auto;
+    border: 1px solid #eee8df;
+    border-radius: 9px;
+}
+
+.category-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+.category-table th,
+.category-table td {
+    padding: 12px 11px;
+    border-bottom: 1px solid #eee8df;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.category-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f8f5f0;
+    color: #756d63;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.category-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.category-table tbody tr:hover {
+    background: #fdfbf8;
+}
+
+.category-name {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--admin-text, #292521);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.category-description {
+    color: var(--admin-muted, #827b73);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.category-count {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f2eee8;
+    color: #544b41;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Notifikasi, data kosong */
+.category-alert {
+    margin-bottom: 15px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.category-alert-success {
+    border-color: #c7e9d3;
+    background: #e9f7ef;
+    color: #17653b;
+}
+
+.category-alert-danger {
+    border-color: #f0d0cc;
+    background: #fff0ee;
+    color: #a3261b;
+}
+
+.category-empty {
+    padding: 25px 15px;
+    border-radius: 9px;
+    background: #f8f5f0;
+    color: var(--admin-muted, #827b73);
+    font-size: 13px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+/* Fokus keyboard */
+.category-page :is(
+    button,
+    a,
+    input,
+    select,
+    textarea
+):focus-visible {
+    outline: 2px solid rgba(196, 154, 88, .55);
+    outline-offset: 2px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .category-layout {
+        grid-template-columns: minmax(220px, .8fr) minmax(0, 1.4fr);
+        gap: 14px;
+    }
+
+    .category-panel {
+        padding: 16px;
+    }
+}
+
+/* Ponsel dan tablet kecil */
+@media (max-width: 760px) {
+    .category-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .category-table-wrap {
+        max-height: 460px;
+    }
+}
+
+/* Ponsel */
+@media (max-width: 560px) {
+    .category-page-heading {
+        margin-bottom: 16px;
+    }
+
+    .category-page-heading h1 {
+        font-size: 26px;
+    }
+
+    .category-page-heading p {
+        font-size: 13px;
+    }
+
+    .category-summary {
+        gap: 9px;
+        margin-bottom: 15px;
+    }
+
+    .category-summary-card {
+        padding: 13px;
+    }
+
+    .category-summary-label {
+        font-size: 12px;
+    }
+
+    .category-summary-value {
+        font-size: 24px;
+    }
+
+    .category-panel {
+        padding: 14px;
+    }
+
+    .category-panel-heading h2 {
+        font-size: 17px;
+    }
+
+    .category-panel-heading p {
+        font-size: 12px;
+    }
+
+    .category-search {
+        flex-wrap: wrap;
+    }
+
+    .category-search .form-control {
+        flex-basis: 100%;
+    }
+
+    .category-search .btn,
+    .category-search .category-btn-secondary {
+        flex: 1;
+    }
+
+    .category-table {
+        min-width: 560px;
+    }
+
+    .category-table th,
+    .category-table td {
+        padding: 9px;
+    }
+
+    .category-name {
+        font-size: 13px;
+    }
+
+    .category-description {
+        font-size: 12px;
+    }
+
+    .category-actions {
+        gap: 6px;
+    }
+}
+
+
+/* =====================================================
+   POPUP TAMBAH / EDIT KATEGORI
+   Gaya disamakan dengan popup Manajemen Admin.
+   ===================================================== */
+
+.category-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.category-page-heading-copy {
+    min-width: 0;
+}
+
+.category-add-button,
+.category-edit-button,
+.category-modal-submit {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid var(--admin-accent, #c49a58);
+    border-radius: 8px;
+    background: var(--admin-accent, #c49a58);
+    color: var(--admin-sidebar, #211d1a);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+.category-add-button:hover,
+.category-modal-submit:hover {
+    border-color: #b48643;
+    background: #b48643;
+}
+
+.category-add-button span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.category-layout {
+    display: block;
+}
+
+.category-list-panel {
+    width: 100%;
+}
+
+.category-total-badge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #f7f0e5;
+    color: #805b2b;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.category-edit-button {
+    min-height: 36px;
+    padding: 7px 12px;
+    border-color: #e6dfd5;
+    background: #f1eee9;
+    color: #3c352e;
+}
+
+.category-edit-button:hover {
+    border-color: #d8cbbb;
+    background: #eae5dd;
+}
+
+/* Dialog mengikuti komponen popup Manajemen Admin. */
+.category-page .admin-modal {
+    position: fixed;
+    inset: 0;
+    width: min(500px, calc(100% - 32px));
+    max-width: 500px;
+    max-height: min(90vh, 760px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid #e9e1d7;
+    border-radius: 15px;
+    background: #fff;
+    color: #29231e;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .2);
+}
+
+.category-page .admin-modal[open] {
+    animation: categoryAdminModalShow .2s ease;
+}
+
+.category-page .admin-modal::backdrop {
+    background: rgba(31, 25, 20, .55);
+    backdrop-filter: blur(2px);
+}
+
+@keyframes categoryAdminModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.category-page .admin-modal form {
+    margin: 0;
+}
+
+.category-page .admin-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px 24px 19px;
+    border-bottom: 1px solid #eee7dc;
+}
+
+.category-page .admin-modal-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: #a5793e;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.category-page .admin-modal-header h3 {
+    margin: 0;
+    color: #29231e;
+    font-size: 22px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.category-page .admin-modal-header p {
+    margin: 6px 0 0;
+    color: #81766a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.category-page .admin-modal-close {
+    display: grid;
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: #f5f1eb;
+    color: #6c5c4c;
+    cursor: pointer;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.category-page .admin-modal-close:hover {
+    background: #eee5d8;
+}
+
+.category-page .admin-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 23px 24px;
+}
+
+.category-page .admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.category-page .admin-form-group label {
+    margin: 0;
+    color: #493d31;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.category-page .admin-form-input {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #ded5c9;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #29231e;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.category-page .admin-form-input::placeholder {
+    color: #b1a79b;
+}
+
+.category-page .admin-form-input:focus {
+    border-color: #c49a58;
+    box-shadow: 0 0 0 3px rgba(196, 154, 88, .14);
+}
+
+.category-page .category-modal-textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.category-page .admin-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 17px 24px 21px;
+    border-top: 1px solid #eee7dc;
+    background: #fdfbf8;
+}
+
+.category-page .admin-btn {
+    display: inline-flex;
+    min-height: 41px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.category-page .admin-btn-cancel {
+    border-color: #e2d9cd;
+    background: #fff;
+    color: #6e6255;
+}
+
+.category-page .admin-btn-cancel:hover {
+    background: #f5f1eb;
+}
+
+.category-page .admin-btn-primary {
+    border-color: #c49a58;
+    background: #c49a58;
+    color: #211d1a;
+}
+
+.category-page .admin-btn-primary:hover {
+    border-color: #b48643;
+    background: #b48643;
+}
+
+@media (max-width: 760px) {
+    .category-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .category-add-button {
+        width: 100%;
+    }
+
+    .category-page .admin-modal {
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .category-page .admin-modal-header {
+        padding: 18px 17px 15px;
+    }
+
+    .category-page .admin-modal-body {
+        padding: 18px 17px;
+    }
+
+    .category-page .admin-modal-footer {
+        padding: 14px 17px 17px;
+    }
+
+    .category-page .admin-modal-footer .admin-btn {
+        flex: 1;
+        padding-inline: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-page .admin-modal[open] {
+        animation: none;
+    }
+}
+
+
+
+/* =====================================================
+   PENYESUAIAN UKURAN FONT KATEGORI BUKU
+   Membesarkan tulisan agar lebih mudah dibaca.
+   Tidak mengubah struktur layout maupun fungsi popup.
+   ===================================================== */
+
+/* Ukuran dasar halaman */
+.category-page {
+    font-size: 15px;
+}
+
+/* Topbar */
+.category-page .topbar-heading h1 {
+    font-size: 20px;
+    line-height: 1.35;
+}
+
+.category-page .topbar-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Judul dan keterangan halaman */
+.category-page .category-page-heading h1 {
+    font-size: clamp(29px, 2.6vw, 34px);
+    line-height: 1.25;
+}
+
+.category-page .category-page-heading p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* Tombol tambah */
+.category-page .category-add-button {
+    min-height: 43px;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+/* Ringkasan */
+.category-page .category-summary-label {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.category-page .category-summary-value {
+    font-size: 31px;
+    line-height: 1.2;
+}
+
+/* Panel daftar kategori */
+.category-page .category-panel-heading h2 {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.category-page .category-panel-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.category-page .category-total-badge {
+    font-size: 13px;
+}
+
+/* Kolom pencarian */
+.category-page .category-search .form-control {
+    min-height: 46px;
+    font-size: 15px;
+}
+
+.category-page .category-search .btn,
+.category-page .category-search .category-btn-secondary {
+    min-height: 42px;
+    font-size: 14px;
+}
+
+/* Tabel */
+.category-page .category-table {
+    font-size: 15px;
+}
+
+.category-page .category-table th {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.category-page .category-table td {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.category-page .category-name {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.category-page .category-description {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.category-page .category-count {
+    font-size: 14px;
+    padding: 6px 10px;
+}
+
+.category-page .category-edit-button,
+.category-page .category-delete-button,
+.category-page .category-actions a {
+    min-height: 39px;
+    padding: 8px 13px;
+    font-size: 14px;
+}
+
+/* Notifikasi dan kondisi data kosong */
+.category-page .category-alert,
+.category-page .category-empty {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Popup tambah dan edit */
+.category-page .admin-modal-eyebrow {
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.category-page .admin-modal-header h3 {
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+.category-page .admin-modal-header p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.category-page .admin-form-group label {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.category-page .admin-form-input {
+    min-height: 48px;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.category-page .category-modal-textarea {
+    min-height: 120px;
+}
+
+.category-page .admin-modal-footer .admin-btn {
+    min-height: 43px;
+    padding: 10px 17px;
+    font-size: 15px;
+}
+
+/* Tablet dan ponsel */
+@media (max-width: 760px) {
+    .category-page .topbar-heading h1 {
+        font-size: 17px;
+    }
+
+    .category-page .topbar-heading p {
+        font-size: 13px;
+    }
+
+    .category-page .category-page-heading h1 {
+        font-size: 28px;
+    }
+
+    .category-page .category-page-heading p {
+        font-size: 14px;
+    }
+
+    .category-page .category-summary-label {
+        font-size: 14px;
+    }
+
+    .category-page .category-summary-value {
+        font-size: 27px;
+    }
+
+    .category-page .category-panel-heading h2 {
+        font-size: 19px;
+    }
+
+    .category-page .category-panel-heading p {
+        font-size: 14px;
+    }
+
+    .category-page .category-table th {
+        font-size: 13px;
+    }
+
+    .category-page .category-table td,
+    .category-page .category-name {
+        font-size: 14px;
+    }
+
+    .category-page .category-description {
+        font-size: 13px;
+    }
+
+    .category-page .admin-modal-header h3 {
+        font-size: 21px;
+    }
+
+    .category-page .admin-modal-header p {
+        font-size: 14px;
+    }
+
+    .category-page .admin-form-group label {
+        font-size: 14px;
+    }
+
+    .category-page .admin-form-input {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-page .category-page-heading h1 {
+        font-size: 26px;
+    }
+
+    .category-page .category-summary-label {
+        font-size: 13px;
+    }
+
+    .category-page .category-summary-value {
+        font-size: 25px;
+    }
+
+    .category-page .category-table td {
+        font-size: 14px;
+    }
+
+    .category-page .category-description {
+        font-size: 13px;
+    }
+
+    .category-page .admin-modal-footer .admin-btn {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,1302 @@
+
+/* =====================================================
+   MANAJEMEN ADMIN
+   Perpustakaan SMPN 1 Trangkil
+   ===================================================== */
+
+.admin-management-content {
+    padding-top: 26px;
+    padding-bottom: 40px;
+    color: #29231e;
+}
+
+.admin-management-content * {
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   JUDUL HALAMAN
+   ===================================================== */
+
+.admin-management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.admin-management-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #a5793e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.admin-management-heading h2 {
+    margin: 0;
+    color: #29231e;
+    font-size: 26px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.admin-management-heading p {
+    margin: 7px 0 0;
+    color: #81766a;
+    font-size: 14px;
+}
+
+/* =====================================================
+   TOMBOL UMUM
+   ===================================================== */
+
+.admin-management-content button {
+    font-family: inherit;
+}
+
+.admin-btn {
+    display: inline-flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition:
+        background .18s ease,
+        border-color .18s ease,
+        transform .18s ease;
+}
+
+.admin-btn:active {
+    transform: scale(.98);
+}
+
+.admin-btn-primary {
+    background: #c49a58;
+    color: #29231e;
+}
+
+.admin-btn-primary:hover {
+    background: #b48643;
+}
+
+.admin-btn-primary span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* =====================================================
+   NOTIFIKASI
+   ===================================================== */
+
+.admin-alert {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    border: 1px solid;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.admin-alert.success {
+    border-color: #b8dfc5;
+    background: #effaf2;
+    color: #246b3c;
+}
+
+.admin-alert.danger {
+    border-color: #e7b9b1;
+    background: #fff1ee;
+    color: #963f34;
+}
+
+.admin-alert-icon {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,.06);
+    font-weight: 800;
+}
+
+/* =====================================================
+   RINGKASAN
+   ===================================================== */
+
+.admin-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.admin-summary-card {
+    display: flex;
+    min-height: 90px;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid #e9e1d7;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(45,35,24,.035);
+}
+
+.admin-summary-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border-radius: 10px;
+    background: #f7f0e5;
+    color: #a5793e;
+    font-size: 20px;
+}
+
+.admin-summary-card div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-summary-card span {
+    color: #81766a;
+    font-size: 13px;
+}
+
+.admin-summary-card strong {
+    color: #29231e;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+/* =====================================================
+   PANEL TABEL
+   ===================================================== */
+
+.admin-management-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e9e1d7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(45,35,24,.04);
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-panel-heading h3 {
+    margin: 0;
+    color: #29231e;
+    font-size: 18px;
+}
+
+.admin-panel-heading p {
+    margin: 5px 0 0;
+    color: #81766a;
+    font-size: 13px;
+}
+
+.admin-total-badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #f7f0e5;
+    color: #85602d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   TABEL
+   ===================================================== */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-management-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.admin-management-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e9e1d7;
+    background: #faf7f2;
+    color: #695a49;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-management-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #f0ebe4;
+    color: #40372e;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.admin-management-table tbody tr:hover {
+    background: #fdfbf8;
+}
+
+.admin-management-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* IDENTITAS ADMIN */
+
+.admin-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-table-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ead7b5;
+    color: #493923;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.admin-name-cell strong {
+    display: block;
+    color: #30271f;
+    font-size: 13px;
+}
+
+.admin-name-cell small {
+    display: block;
+    margin-top: 3px;
+    color: #9a7950;
+    font-size: 11px;
+}
+
+/* BADGE */
+
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-badge.main {
+    background: #f7ecd9;
+    color: #8a6329;
+}
+
+.admin-badge.regular {
+    background: #eef1f4;
+    color: #5c6773;
+}
+
+/* AKSI */
+
+.admin-action-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.admin-btn-edit {
+    min-height: 33px;
+    padding: 6px 10px;
+    border-color: #ead7b5;
+    background: #fcf7ed;
+    color: #85602d;
+}
+
+.admin-btn-edit:hover {
+    background: #f5ebd9;
+}
+
+.admin-btn-delete {
+    min-height: 33px;
+    padding: 6px 10px;
+    border-color: #edcfca;
+    background: #fff4f2;
+    color: #a3483d;
+}
+
+.admin-btn-delete:hover {
+    background: #fde9e5;
+}
+
+.admin-view-only {
+    color: #96897b;
+    font-size: 11px;
+}
+
+.admin-empty {
+    padding: 35px !important;
+    color: #96897b !important;
+    text-align: center !important;
+}
+
+/* =====================================================
+   POPUP / MODAL
+   ===================================================== */
+
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    width: min(480px, calc(100% - 32px));
+    max-width: 480px;
+    max-height: min(90vh, 760px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid #e9e1d7;
+    border-radius: 15px;
+    background: #fff;
+    color: #29231e;
+    box-shadow: 0 20px 65px rgba(0,0,0,.2);
+}
+
+.admin-modal[open] {
+    animation: adminModalShow .2s ease;
+}
+
+.admin-modal::backdrop {
+    background: rgba(31,25,20,.55);
+    backdrop-filter: blur(2px);
+}
+
+/* Animasi popup */
+
+@keyframes adminModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER POPUP */
+
+.admin-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 23px 18px;
+    border-bottom: 1px solid #eee7dc;
+}
+
+.admin-modal-eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: #a5793e;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.admin-modal-header h3 {
+    margin: 0;
+    color: #29231e;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.admin-modal-header p {
+    margin: 6px 0 0;
+    color: #81766a;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* TOMBOL TUTUP */
+
+.admin-modal-close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border: none;
+    border-radius: 8px;
+    background: #f5f1eb;
+    color: #6c5c4c;
+    cursor: pointer;
+    font-size: 23px;
+    line-height: 1;
+}
+
+.admin-modal-close:hover {
+    background: #eee5d8;
+}
+
+/* BODY POPUP */
+
+.admin-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 22px 23px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-form-group label {
+    color: #493d31;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-form-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #ded5c9;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #29231e;
+    font-family: inherit;
+    font-size: 14px;
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+.admin-form-input::placeholder {
+    color: #b1a79b;
+}
+
+.admin-form-input:focus {
+    border-color: #c49a58;
+    box-shadow: 0 0 0 3px rgba(196,154,88,.14);
+}
+
+.admin-form-group small {
+    color: #918477;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* FOOTER POPUP */
+
+.admin-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 16px 23px 20px;
+    border-top: 1px solid #eee7dc;
+    background: #fdfbf8;
+}
+
+.admin-btn-cancel {
+    border-color: #e2d9cd;
+    background: #fff;
+    color: #6e6255;
+}
+
+.admin-btn-cancel:hover {
+    background: #f5f1eb;
+}
+
+.admin-modal-footer .admin-btn-primary {
+    width: auto;
+    min-height: 40px;
+    padding-inline: 16px;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+   ===================================================== */
+
+@media (max-width: 950px) {
+
+    .admin-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE HP
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .admin-management-content {
+        padding-top: 18px;
+    }
+
+    .admin-management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .admin-management-heading h2 {
+        font-size: 22px;
+    }
+
+    .admin-management-heading .admin-btn {
+        width: 100%;
+    }
+
+    .admin-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .admin-summary-card {
+        min-height: 76px;
+        padding: 13px;
+    }
+
+    .admin-management-panel {
+        padding: 15px;
+    }
+
+    .admin-panel-heading h3 {
+        font-size: 16px;
+    }
+
+    .admin-modal {
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .admin-modal-header {
+        padding: 18px 17px 15px;
+    }
+
+    .admin-modal-body {
+        padding: 18px 17px;
+    }
+
+    .admin-modal-footer {
+        padding: 14px 17px 17px;
+    }
+
+    .admin-modal-footer .admin-btn {
+        flex: 1;
+        padding-inline: 8px;
+    }
+
+}
+
+/* =====================================================
+   AKSESIBILITAS
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-modal[open] {
+        animation: none;
+    }
+
+    .admin-btn,
+    .admin-form-input {
+        transition: none;
+    }
+
+}
+
+
+/* =====================================================
+   TAMPILKAN PASSWORD
+   Menggunakan checkbox seperti halaman login
+   ===================================================== */
+
+.admin-password-visibility {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: #74685c;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    user-select: none;
+}
+
+.admin-password-visibility input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    flex: 0 0 15px;
+    accent-color: #b48643;
+    cursor: pointer;
+}
+
+.admin-password-visibility span {
+    cursor: pointer;
+}
+
+/* =====================================================
+   PENYESUAIAN UKURAN AGAR SERAGAM DENGAN DASHBOARD
+   ===================================================== */
+
+.admin-management-content {
+    font-size: 14px;
+}
+
+.admin-management-heading h2 {
+    font-size: 28px;
+}
+
+.admin-management-heading p {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.admin-btn {
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 14px;
+}
+
+.admin-alert {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-summary-grid {
+    gap: 18px;
+}
+
+.admin-summary-card {
+    min-height: 92px;
+    padding: 18px;
+}
+
+.admin-summary-card span {
+    font-size: 14px;
+}
+
+.admin-summary-card strong {
+    font-size: 22px;
+}
+
+.admin-management-panel {
+    padding: 23px;
+}
+
+.admin-panel-heading h3 {
+    font-size: 19px;
+}
+
+.admin-panel-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-total-badge {
+    font-size: 12px;
+}
+
+.admin-management-table th {
+    padding: 14px 13px;
+    font-size: 13px;
+}
+
+.admin-management-table td {
+    padding: 15px 13px;
+    font-size: 14px;
+}
+
+.admin-name-cell strong {
+    font-size: 14px;
+}
+
+.admin-name-cell small {
+    font-size: 12px;
+}
+
+.admin-badge {
+    font-size: 12px;
+}
+
+.admin-view-only {
+    font-size: 12px;
+}
+
+/* Popup disesuaikan dengan ukuran komponen dashboard */
+
+.admin-modal {
+    width: min(500px, calc(100% - 32px));
+}
+
+.admin-modal-header {
+    padding: 23px 24px 19px;
+}
+
+.admin-modal-eyebrow {
+    font-size: 11px;
+}
+
+.admin-modal-header h3 {
+    font-size: 22px;
+}
+
+.admin-modal-header p {
+    font-size: 14px;
+}
+
+.admin-modal-body {
+    gap: 18px;
+    padding: 23px 24px;
+}
+
+.admin-form-group {
+    gap: 8px;
+}
+
+.admin-form-group label {
+    font-size: 14px;
+}
+
+.admin-form-input {
+    min-height: 46px;
+    padding: 11px 13px;
+    font-size: 14px;
+}
+
+.admin-form-group small {
+    font-size: 12px;
+}
+
+.admin-password-visibility {
+    font-size: 13px;
+}
+
+.admin-modal-footer {
+    padding: 17px 24px 21px;
+}
+
+.admin-modal-footer .admin-btn {
+    min-height: 41px;
+    font-size: 14px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 950px) {
+
+    .admin-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-management-content {
+        padding-top: 18px;
+    }
+
+    .admin-management-heading h2 {
+        font-size: 23px;
+    }
+
+    .admin-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .admin-summary-card {
+        min-height: 78px;
+        padding: 14px;
+    }
+
+    .admin-management-panel {
+        padding: 16px;
+    }
+
+    .admin-panel-heading h3 {
+        font-size: 17px;
+    }
+
+    .admin-modal {
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .admin-modal-header {
+        padding: 18px 17px 15px;
+    }
+
+    .admin-modal-body {
+        padding: 18px 17px;
+    }
+
+    .admin-modal-footer {
+        padding: 14px 17px 17px;
+    }
+
+    .admin-modal-footer .admin-btn {
+        flex: 1;
+        padding-inline: 8px;
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-modal[open] {
+        animation: none;
+    }
+
+    .admin-btn,
+    .admin-form-input {
+        transition: none;
+    }
+
+}
+
+/* =====================================================
+   TIPOGRAFI MANAJEMEN ADMIN
+   Disamakan dengan dashboard.css
+   Font utama dashboard: Segoe UI, Arial, sans-serif
+   ===================================================== */
+
+/* Gunakan keluarga font yang sama dengan dashboard. */
+body.admin-body,
+.admin-management-content,
+.admin-modal {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Ukuran dasar dan jarak baris mengikuti dashboard. */
+.admin-management-content,
+.admin-modal {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Judul halaman dan keterangan. */
+.admin-management-eyebrow {
+    font-size: 13px;
+    letter-spacing: .09em;
+    line-height: 1.45;
+}
+
+.admin-management-heading h2 {
+    font-size: clamp(27px, 2.4vw, 36px);
+    font-weight: 760;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+}
+
+.admin-management-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Tombol dan notifikasi. */
+.admin-management-content button,
+.admin-modal button {
+    font-family: inherit;
+}
+
+.admin-btn {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.admin-alert {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Kartu ringkasan. */
+.admin-summary-card span {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.admin-summary-card strong {
+    font-size: 24px;
+    line-height: 1.12;
+    font-weight: 780;
+}
+
+/* Panel dan tabel. */
+.admin-panel-heading h3 {
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.admin-panel-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-total-badge,
+.admin-badge {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.admin-management-table th {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-management-table td {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-name-cell strong {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.admin-name-cell small,
+.admin-view-only {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Popup tambah dan edit. */
+.admin-modal-eyebrow {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.admin-modal-header h3 {
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.admin-modal-header p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-form-group label {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.admin-form-input {
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.admin-form-group small {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.admin-password-visibility {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.admin-modal-footer .admin-btn {
+    font-size: 14px;
+}
+
+/* Penyesuaian untuk layar kecil, tetap terbaca seperti dashboard. */
+@media (max-width: 760px) {
+    .admin-management-content,
+    .admin-modal {
+        font-size: 14px;
+    }
+
+    .admin-management-heading h2 {
+        font-size: clamp(23px, 5vw, 29px);
+        line-height: 1.24;
+    }
+
+    .admin-management-heading p {
+        font-size: 14px;
+    }
+
+    .admin-panel-heading h3 {
+        font-size: 15px;
+    }
+
+    .admin-management-table th {
+        font-size: 12px;
+    }
+
+    .admin-management-table td {
+        font-size: 13px;
+    }
+
+    .admin-form-input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 460px) {
+    .admin-management-heading h2 {
+        font-size: 24px;
+    }
+
+    .admin-management-heading p,
+    .admin-management-table td {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   FINAL OVERRIDE TIPOGRAFI MANAJEMEN ADMIN
+   Ukuran dibuat lebih jelas dan konsisten dengan Dashboard.
+   Bagian ini hanya mengatur tulisan, bukan layout.
+   ===================================================== */
+
+.admin-management-content,
+.admin-management-content button,
+.admin-modal,
+.admin-modal button {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Teks dasar */
+.admin-management-content {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Judul halaman */
+.admin-management-eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-management-heading h2 {
+    font-size: clamp(28px, 2.4vw, 32px);
+    line-height: 1.25;
+}
+
+.admin-management-heading p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Tombol dan notifikasi */
+.admin-btn {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.admin-alert {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Kartu ringkasan */
+.admin-summary-card span {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-summary-card strong {
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+/* Judul panel dan jumlah akun */
+.admin-panel-heading h3 {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.admin-panel-heading p {
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.admin-total-badge {
+    font-size: 13px;
+}
+
+/* Tabel daftar admin */
+.admin-management-table th {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-management-table td {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.admin-name-cell strong {
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.admin-name-cell small {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.admin-badge {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.admin-view-only {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* Popup tambah dan edit admin */
+.admin-modal-eyebrow {
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.admin-modal-header h3 {
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+.admin-modal-header p {
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.admin-form-group label {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.admin-form-input {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.admin-form-group small {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.admin-password-visibility {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-modal-footer .admin-btn {
+    font-size: 14px;
+}
+
+/* Tablet dan HP */
+@media (max-width: 760px) {
+    .admin-management-content {
+        font-size: 14px;
+    }
+
+    .admin-management-heading h2 {
+        font-size: 26px;
+    }
+
+    .admin-management-heading p {
+        font-size: 14px;
+    }
+
+    .admin-summary-card span {
+        font-size: 13px;
+    }
+
+    .admin-summary-card strong {
+        font-size: 23px;
+    }
+
+    .admin-panel-heading h3 {
+        font-size: 17px;
+    }
+
+    .admin-management-table th {
+        font-size: 13px;
+    }
+
+    .admin-management-table td {
+        font-size: 14px;
+    }
+
+    .admin-name-cell strong {
+        font-size: 14px;
+    }
+
+    .admin-modal-header h3 {
+        font-size: 21px;
+    }
+
+    .admin-modal-header p,
+    .admin-form-group label,
+    .admin-form-input {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 460px) {
+    .admin-management-heading h2 {
+        font-size: 24px;
+    }
+
+    .admin-management-heading p {
+        font-size: 14px;
+    }
+
+    .admin-management-table td {
+        font-size: 14px;
+    }
+
+    .admin-modal-header h3 {
+        font-size: 20px;
+    }
+}
